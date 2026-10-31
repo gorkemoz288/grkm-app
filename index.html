@@ -418,7 +418,7 @@
  <div class="section-intro"><div><span class="section-eyebrow">GORKAPP / BUGÜN</span><h3>Günün takip ekranı</h3><p>Geciken işleri ve yaklaşan adımları buradan aç.</p></div><button class="quiet-button" onclick="openBackupCenter()">Yedekleme ve geri yükleme</button></div>
  <div id="dailyMetrics" class="daily-grid"></div>
  <div class="portfolio-strip"><div><p>Toplam kalan adet</p><h3 id="dash-rem-qty">0</h3></div><div><p>Açık sipariş tutarı · USD</p><h3 id="dash-usd">0 $</h3></div><div><p>Açık sipariş tutarı · EUR</p><h3 id="dash-eur">0 €</h3></div><div><p>Açık sipariş tutarı · TL</p><h3 id="dash-col-tl">0 ₺</h3></div></div><p id="dashboardMoneyHelp" class="quote-help"></p>
- <div class="daily-panels"><section class="glass"><h4>Siparişlerde öncelik</h4><div id="dailyOrders"></div></section><section class="glass"><h4>Tekliflerde takip</h4><div id="dailyQuotes"></div></section><section class="glass"><h4>İstihbarat kontrol listesi</h4><div id="dailyIntel"></div></section></div>
+ <div class="daily-panels"><section class="glass"><h4>Siparişlerde öncelik</h4><div id="dailyOrders"></div></section><section class="glass"><h4>Tekliflerde takip</h4><div id="dailyQuotes"></div></section><section class="glass"><h4>İstihbarat kontrol listesi</h4><div id="dailyIntel"></div></section><section class="glass"><h4>Biota kalan siparişler</h4><div id="dailyBiota"></div><p class="quote-help">Pozitif kalan adetler toplanır. Fazla teslimler diğer siparişlerin kalanını azaltmaz.</p><button class="btn-secondary" onclick="nav('biota')">Biota siparişlerini aç</button></section></div>
  <div class="daily-panels"><section class="glass"><h4>Termini bilinen açık siparişler</h4><strong class="daily-value" id="dash-otif">—</strong><p id="dashboardTimingHelp" class="quote-help"></p></section><section class="glass"><h4>Tedarik şekline göre kalan adet</h4><div id="dashboardSupply"></div></section></div>
 </div>
 
@@ -985,6 +985,18 @@
             if(!['orders','dashboard'].includes(mod))calcDashboard();
         }
 
+        function biotaRemainingByType(records){
+            const totals={bottle:0,cap:0,other:0};
+            for(const record of records){
+                const qty=numberValue(record.qty),delivered=numberValue(record.deliveredQty||0);
+                if(!Number.isFinite(qty)||!Number.isFinite(delivered))continue;
+                const remaining=Math.max(0,qty-delivered);
+                const description=String(record.materialDesc||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+                const bottle=/(^|[^a-z])sise([^a-z]|$)/.test(description),cap=/(^|[^a-z])kapak([^a-z]|$)/.test(description);
+                totals[bottle&&!cap?'bottle':cap&&!bottle?'cap':'other']+=remaining;
+            }
+            return totals;
+        }
         function calcDashboard(){
             if(!qEl('dailyMetrics'))return;
             const active=appData.orders.map(orderModel).filter(o=>orderGroup(o)==='active'),late=active.filter(o=>orderTiming(o).kind==='late'),soon=active.filter(o=>orderTiming(o).kind==='soon'),undated=active.filter(o=>orderTiming(o).kind==='undated');
@@ -993,6 +1005,8 @@
             qEl('dailyMetrics').innerHTML=items.map(([id,label,count,action])=>`<button class="metric-card ${id==='late'?'metric-late':''}" onclick="${action}"><span class="metric-label">${label}</span><strong id="dash-${id}">${count}</strong><span class="metric-hint">Listeyi aç →</span></button>`).join('');
             const totals={EUR:0,USD:0,TL:0};let unknown=0;active.forEach(o=>{if(o.price!==null&&Number.isFinite(o.price)&&Object.hasOwn(totals,o.currency))totals[o.currency]+=o.price*remainingQty(o);else unknown++;});qEl('dash-rem-qty').textContent=formatQty(active.reduce((s,o)=>s+remainingQty(o),0));qEl('dash-usd').textContent=totals.USD.toLocaleString('tr-TR',{maximumFractionDigits:2})+' $';qEl('dash-eur').textContent=totals.EUR.toLocaleString('tr-TR',{maximumFractionDigits:2})+' €';qEl('dash-col-tl').textContent=totals.TL.toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺';qEl('dashboardMoneyHelp').textContent='Bütün fiyatlar 1 adet içindir. '+unknown+' açık kalemde fiyat veya para birimi eksik; tutarlara dahil edilmedi.';
             const dated=active.filter(o=>parseLocalDate(o.deadline));qEl('dash-otif').textContent=dated.length?Math.round((dated.length-late.length)/dated.length*100)+'%':'—';qEl('dashboardTimingHelp').textContent=dated.length+' termini bilinen açık kalemde gecikmemiş kayıt oranı. '+undated.length+' terminsiz kalem hesaba katılmadı. Teslimat başarı oranı değildir.';
+            const biotaTotals=biotaRemainingByType(appData.biota);
+            qEl('dailyBiota').innerHTML=[['Şişe',biotaTotals.bottle],['Kapak',biotaTotals.cap],...(biotaTotals.other>0?[['Diğer / ayrıştırılamayan',biotaTotals.other]]:[]),['Toplam kalan',biotaTotals.bottle+biotaTotals.cap+biotaTotals.other]].map(([label,qty])=>`<p class="q-report-row"><span>${label}</span><strong>${formatQty(qty)} adet</strong></p>`).join('');
             const row=(title,detail,action)=>`<button class="daily-row" onclick="${action}"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small></button>`;
             qEl('dailyOrders').innerHTML=[...late,...soon].slice(0,6).map(o=>row(o.customer+' · #'+o.orderNo,o.unisonCode+' · '+orderTiming(o).text+' · '+formatQty(remainingQty(o))+' adet',`openOrderDetail('${inlineId(o.id)}')`)).join('')||'<p class="quote-help">Geciken veya 7 gün içinde termini olan açık sipariş yok.</p>';
             qEl('dailyQuotes').innerHTML=dueQuotes.sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,6).map(q=>row(q.customer+' · '+q.title,q.nextAction+' · '+formatDate(q.nextDate),`openQuoteDetail('${inlineId(q.id)}')`)).join('')||'<p class="quote-help">Tarihi gelen teklif takibi yok.</p>';
