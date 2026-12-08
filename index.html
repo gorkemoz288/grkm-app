@@ -308,6 +308,9 @@
 #orderImportModal,#orderExportModal{z-index:205}#orderImportModal label,#orderExportModal label{display:block;margin:16px 0 8px}#orderImportPreview{margin-top:16px}#orderImportStatus,#orderExportStatus{margin:14px 0;font-size:13px;overflow-wrap:anywhere}
 #biotaTransferModal,#biotaExportModal{z-index:206}#biotaTransferModal label,#biotaExportModal label{display:block;margin:16px 0 8px}#biotaTransferPreview{margin:16px 0}#biotaTransferStatus,#biotaExportStatus{margin:14px 0;font-size:13px;overflow-wrap:anywhere}
     </style>
+<style>@scope (#view-biotaDerma){*{box-sizing:border-box} :scope{font-family:Inter,Segoe UI,sans-serif;color:#172541;background:#f3f6fa;font-synthesis:none} main{max-width:1448px;margin:auto;padding:34px 24px}.intro,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.045em;margin:0}h2{font-size:21px;margin:0 0 5px}p,footer,#bd-count{color:#51627a}p{margin:8px 0 0}nav{display:flex;gap:8px;margin:25px 0 18px;flex-wrap:wrap}button{border:1px solid #d4deea;background:#fff;color:#233952;border-radius:8px;padding:9px 13px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}button:hover{background:#eaf1f8}.primary,.selected{background:#14564f;color:white;border-color:#14564f}.primary:hover,.selected:hover{background:#0c423c}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.balances,.workspace{background:white;border:1px solid #dce5ef;border-radius:13px}.card{padding:17px 19px;border-top:3px solid #2b877e}.card span{color:#51627a;font-size:14px}.card strong{display:block;font-size:29px;margin-top:6px;font-variant-numeric:tabular-nums}.balances{margin:14px 0 21px;padding:14px 19px;display:flex;gap:15px 28px;align-items:center;flex-wrap:wrap}.balances div,.actions,.dialog-actions{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#e8f4f1;color:#12574d;padding:5px 8px;border-radius:6px;font-size:14px;white-space:nowrap}.biota{background:#eeeafb;color:#523099}.over{color:#a12d38;font-weight:700}.toolbar,.search{padding:15px 18px}.search{padding-top:0}.search input{max-width:490px}input,select,textarea{width:100%;border:1px solid #bfcddd;border-radius:8px;padding:10px;font:inherit;color:inherit;background:white}textarea{margin-top:10px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-top:1px solid #e2eaf2}th{background:#eef3f8;white-space:nowrap}td:last-child,td:nth-child(5){white-space:nowrap}td.empty{text-align:center;color:#51627a;padding:40px 14px}footer{margin-top:15px;font-size:13px}dialog{color:inherit;border:1px solid #cedae7;border-radius:15px;padding:22px;width:min(540px,calc(100% - 24px))}dialog::backdrop{background:#101e3599}label{display:block;margin-top:13px;font-weight:600;font-size:14px}label input,label select{margin-top:5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dialog-actions{justify-content:flex-end;margin-top:19px}#bd-notice:not(:empty){position:fixed;bottom:16px;right:16px;max-width:calc(100% - 32px);padding:13px 17px;color:white;background:#152a42;border-radius:9px;z-index:3}@media(max-width:680px){.cards{grid-template-columns:1fr 1fr}main{padding:24px 12px}.card{padding:12px}.card strong{font-size:23px}}
+main{padding-top:20px}.workspace{overflow:hidden}}</style>
+<style>.dark #view-biotaDerma{color:#e2e8f0;background:#0f172a}.dark #view-biotaDerma :is(.card,.balances,.workspace,dialog,input,select,textarea,button:not(.primary):not(.selected)){color:#e2e8f0;background:#1e293b;border-color:#475569}.dark #view-biotaDerma th{background:#334155}.dark #view-biotaDerma :is(p,footer,#bd-count,.card span,td.empty){color:#cbd5e1}.dark #view-biotaDerma :is(th,td){border-color:#475569}.dark #view-biotaDerma .over{color:#fda4af}</style>
 </head>
 
 <body class="h-screen flex overflow-hidden selection:bg-blue-500 selection:text-white text-sm">
@@ -363,9 +366,8 @@
                         <button onclick="nav('orders')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-slate-800 transition">
                             <i class="fas fa-box w-5 text-center"></i> Siparişler
                         </button>
-                        <button onclick="nav('biota')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-slate-800 text-emerald-400 hover:text-emerald-300 transition">
-                            <i class="fas fa-leaf w-5 text-center"></i> Biota Sipariş
-                        </button>
+                        
+<button onclick="nav('biotaDerma')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-slate-800 text-emerald-300 transition"><i class="fas fa-boxes-stacked w-5 text-center"></i> Biota-DermaCos Sipariş</button>
                         <button onclick="nav('intel')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-slate-800 transition">
                             <i class="fas fa-user-secret w-5 text-center"></i> Pazar İstihbaratı
                         </button>
@@ -418,7 +420,7 @@
  <div class="section-intro"><div><span class="section-eyebrow">GORKAPP / BUGÜN</span><h3>Günün takip ekranı</h3><p>Geciken işleri ve yaklaşan adımları buradan aç.</p></div><button class="quiet-button" onclick="openBackupCenter()">Yedekleme ve geri yükleme</button></div>
  <div id="dailyMetrics" class="daily-grid"></div>
  <div class="portfolio-strip"><div><p>Toplam kalan adet</p><h3 id="dash-rem-qty">0</h3></div><div><p>Açık sipariş tutarı · USD</p><h3 id="dash-usd">0 $</h3></div><div><p>Açık sipariş tutarı · EUR</p><h3 id="dash-eur">0 €</h3></div><div><p>Açık sipariş tutarı · TL</p><h3 id="dash-col-tl">0 ₺</h3></div></div><p id="dashboardMoneyHelp" class="quote-help"></p>
- <div class="daily-panels"><section class="glass"><h4>Siparişlerde öncelik</h4><div id="dailyOrders"></div></section><section class="glass"><h4>Tekliflerde takip</h4><div id="dailyQuotes"></div></section><section class="glass"><h4>İstihbarat kontrol listesi</h4><div id="dailyIntel"></div></section><section class="glass"><h4>Biota kalan siparişler</h4><div id="dailyBiota"></div><p class="quote-help">Pozitif kalan adetler toplanır. Fazla teslimler diğer siparişlerin kalanını azaltmaz.</p><button class="btn-secondary" onclick="nav('biota')">Biota siparişlerini aç</button></section></div>
+ <div class="daily-panels"><section class="glass"><h4>Siparişlerde öncelik</h4><div id="dailyOrders"></div></section><section class="glass"><h4>Tekliflerde takip</h4><div id="dailyQuotes"></div></section><section class="glass"><h4>İstihbarat kontrol listesi</h4><div id="dailyIntel"></div></section><section class="glass"><h4>Biota-DermaCos kalan siparişler</h4><div id="dailyBiota"></div><button class="btn-secondary" onclick="nav('biotaDerma')">Biota-DermaCos siparişlerini aç</button></section></div>
  <div class="daily-panels"><section class="glass"><h4>Termini bilinen açık siparişler</h4><strong class="daily-value" id="dash-otif">—</strong><p id="dashboardTimingHelp" class="quote-help"></p></section><section class="glass"><h4>Tedarik şekline göre kalan adet</h4><div id="dashboardSupply"></div></section></div>
 </div>
 
@@ -431,6 +433,19 @@
  <div id="gridOrders"></div><div id="ordersTableWrap" class="q-table-wrap" hidden><table class="q-table"><thead><tr><th>Müşteri / Sipariş</th><th>Ürün kodları</th><th>Toplam / Teslim / Kalan</th><th>Termin</th><th>İş / Teslim durumu</th><th>İşlem</th></tr></thead><tbody id="orderTableBody"></tbody></table></div>
 </div>
 
+<section id="view-biotaDerma" class="view-section hidden w-full min-w-0">
+<main><div class="intro"><div><h1>Biota-DermaCos Sipariş</h1><p>DERMA COS ve BİOTA siparişlerini tek ekrandan yönet.</p></div><button class="primary" id="bd-new">＋ Yeni sipariş</button></div>
+<nav aria-label="Cari seçimi"><button data-cari="" class="selected">Tüm cariler</button><button data-cari="DERMA COS">DERMA COS CARİ</button><button data-cari="BİOTA">BİOTA CARİ</button></nav>
+<div class="cards" id="bd-cards"></div><section class="balances"><strong>Kategori bazında kalan</strong><div id="bd-balances"></div></section>
+<section class="workspace"><div class="toolbar"><div><h2>Sipariş kalemleri</h2><span id="bd-count"></span></div><div class="actions"><button id="bd-template">Şablon</button><button id="bd-import">Excel yükle</button><button id="bd-legacy">Eski Biota kayıtlarını aktar</button><button id="bd-export">Excel’e aktar</button><button id="bd-mail">Maile kopyala</button></div></div>
+<div class="search"><input id="bd-search" type="search" placeholder="Sipariş no, malzeme no veya açıklama ara" aria-label="Sipariş ara"></div>
+<div class="scroll"><table><thead><tr><th>Cari</th><th>Sipariş no</th><th>Malzeme no</th><th>Açıklama</th><th>Tarih</th><th>Sipariş adedi</th><th>Teslim edilen</th><th>Kalan</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="bd-rows"></tbody></table></div></section>
+<footer>Kayıtlar Firebase üzerinden hesabınla eşitlenir.</footer><p id="bd-syncState" role="status"></p><div role="status" id="bd-notice"></div></main>
+<dialog id="bd-order"><form id="bd-orderForm"><h2>Yeni sipariş</h2><label>Cari<select name="cari" required><option>DERMA COS</option><option>BİOTA</option></select></label><div class="pair"><label>Sipariş no<input name="po" required></label><label>Malzeme no<input name="sku" required></label></div><label>Açıklama<input name="desc" required></label><div class="pair"><label>Sipariş tarihi<input name="date" type="date" required></label><label>Sipariş adedi<input name="qty" type="number" min="1" step="1" required></label></div><label>Kategori<select name="category"><option value="">Açıklamadan belirle</option><option>Şişe</option><option>Kapak</option><option>Diğer</option></select></label><div class="dialog-actions"><button type="button" data-close>İptal</button><button class="primary">Kaydet</button></div></form></dialog>
+<dialog id="bd-delivery"><form id="bd-deliveryForm"><h2>Teslimat gir</h2><p id="bd-deliveryInfo"></p><label>Teslim edilen adet<input name="qty" type="number" min="1" step="1" required></label><div class="dialog-actions"><button type="button" data-close>İptal</button><button class="primary">Teslimatı ekle</button></div></form></dialog>
+<dialog id="bd-upload"><form id="bd-uploadForm"><h2>Excel’den sipariş yükle</h2><p>Cari sütunu veya cari sekme adı bulunan satırlar otomatik ayrılır.</p><label>Excel dosyası<input name="file" type="file" accept=".xlsx" required></label><label>Cari bilgisi bulunmayan satırlar<select name="fallback"><option value="">Atla</option><option>DERMA COS</option><option>BİOTA</option></select></label><div class="dialog-actions"><button type="button" data-close>İptal</button><button class="primary">Yükle</button></div></form></dialog>
+<dialog id="bd-report"><form id="bd-reportForm"><h2>Excel’e aktar</h2><label>Kapsam<select name="scope"><option value="all">Tüm kayıtlar</option><option value="visible">Ekrandaki sonuçlar</option></select></label><div class="dialog-actions"><button type="button" data-close>İptal</button><button class="primary">İndir</button></div></form></dialog>
+<dialog id="bd-mailDialog"><div><h2>Bilge Hanım’a e-posta</h2><textarea id="bd-mailText" rows="9" aria-label="E-posta metni" readonly></textarea><div class="dialog-actions"><button type="button" data-close>Kapat</button><button class="primary" id="bd-copy">Panoya kopyala</button><button id="bd-clearMail">Teslimat listesini temizle</button></div></div></dialog></section>
 <div id="view-biota" class="view-section hidden w-full h-full flex flex-col p-4 md:p-6 space-y-4">
                     <div class="glass p-4 border-l-4 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-900/10 flex justify-between items-center shrink-0">
                         <div><h3 class="font-bold text-emerald-700 dark:text-emerald-400">Biota Özel Sipariş Modülü</h3><p class="text-xs text-slate-500">Kısmi teslimatları girerek ana siparişten otomatik düşürün.</p></div>
@@ -702,7 +717,7 @@
             if (mod==='biota' && obj.date && !parseLocalDate(obj.date)) throw fieldError('Tarih gg.aa.yyyy veya yyyy-aa-gg olmalıdır.','date');
         }
 
-        const DATA_MODULES=Object.freeze(['orders','biota','intel','proposals','finance','production','catalog']);
+        const DATA_MODULES=Object.freeze(['orders','biota','intel','proposals','finance','production','catalog','biotaDerma']);
         let db, auth;
         let currentUser = null;
         let currentTab = 'dashboard';
@@ -714,7 +729,7 @@
 
         let appData = {
             orders: [], biota: [], intel: [], catalog: [],
-            proposals: [], finance: [], production: []
+            proposals: [], finance: [], production: [], biotaDerma: []
         };
 
         window.pdfFontBase64 = null;
@@ -853,6 +868,7 @@
         }
 
         function clearAppData() {
+            biotaDermaTracker.reset();
             resetOrderWorkspace();resetBackupWorkspace();resetOrderTransfer();resetBiotaTransfer();
             resetQuoteWorkspace();
             resetIntelWorkspace();
@@ -922,12 +938,13 @@
             const modules = DATA_MODULES;
             
             modules.forEach(mod => {
-                const unsubscribe = userCollection(mod).onSnapshot(snap => {
+                const unsubscribe = userCollection(mod).onSnapshot({includeMetadataChanges:mod==='biotaDerma'},snap => {
                     if(currentUser?.uid!==owner) return;
                     appData[mod] = [];
                     snap.forEach(doc => { const record={...doc.data(),id:doc.id}; if('isImportant' in record) record.isImportant=record.isImportant===true || record.isImportant==='on'; appData[mod].push(record); });
+                    if(mod==='biotaDerma') biotaDermaTracker.sync(appData[mod],snap.metadata.fromCache);
                     refreshUI(mod);
-                }, error => {if(currentUser?.uid===owner) reportError(mod==='catalog'?'Müşteri / ürün kataloğu okunamadı. Firestore kurallarında users/{uid}/catalog erişimini kontrol edin.':`${mod} verileri eşzamanlanamadı: ${error.message}`);});
+                }, error => {if(currentUser?.uid!==owner)return;if(mod==='biotaDerma'){biotaDermaTracker.failed(error);return;}reportError(mod==='catalog'?'Müşteri / ürün kataloğu okunamadı. Firestore kurallarında users/{uid}/catalog erişimini kontrol edin.':`${mod} verileri eşzamanlanamadı: ${error.message}`);});
                 dataUnsubscribers.push(unsubscribe);
             });
 
@@ -968,7 +985,7 @@
             const btn = document.querySelector(`button[onclick="nav('${tab}')"]`);
             if(btn) btn.classList.add('bg-slate-800', 'text-white');
 
-            const titles = { dashboard: 'Dashboard (Analiz)', orders: 'Siparişler Listesi', biota: 'Biota Özel', intel: 'İstihbarat', proposals: 'Teklif ve Takip', finance: 'Aylık Finans Arşivi', production: 'Üretim Programı' };
+            const titles = { dashboard: 'Dashboard (Analiz)', orders: 'Siparişler Listesi', biota: 'Biota Özel', biotaDerma: 'Biota-DermaCos Sipariş', intel: 'İstihbarat', proposals: 'Teklif ve Takip', finance: 'Aylık Finans Arşivi', production: 'Üretim Programı' };
             document.getElementById('pageTitle').innerText = titles[tab] || '';
             refreshUI(tab);
             if(window.innerWidth < 768) toggleMobileMenu(false);
@@ -1005,7 +1022,11 @@
             qEl('dailyMetrics').innerHTML=items.map(([id,label,count,action])=>`<button class="metric-card ${id==='late'?'metric-late':''}" onclick="${action}"><span class="metric-label">${label}</span><strong id="dash-${id}">${count}</strong><span class="metric-hint">Listeyi aç →</span></button>`).join('');
             const totals={EUR:0,USD:0,TL:0};let unknown=0;active.forEach(o=>{if(o.price!==null&&Number.isFinite(o.price)&&Object.hasOwn(totals,o.currency))totals[o.currency]+=o.price*remainingQty(o);else unknown++;});qEl('dash-rem-qty').textContent=formatQty(active.reduce((s,o)=>s+remainingQty(o),0));qEl('dash-usd').textContent=totals.USD.toLocaleString('tr-TR',{maximumFractionDigits:2})+' $';qEl('dash-eur').textContent=totals.EUR.toLocaleString('tr-TR',{maximumFractionDigits:2})+' €';qEl('dash-col-tl').textContent=totals.TL.toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺';qEl('dashboardMoneyHelp').textContent='Bütün fiyatlar 1 adet içindir. '+unknown+' açık kalemde fiyat veya para birimi eksik; tutarlara dahil edilmedi.';
             const dated=active.filter(o=>parseLocalDate(o.deadline));qEl('dash-otif').textContent=dated.length?Math.round((dated.length-late.length)/dated.length*100)+'%':'—';qEl('dashboardTimingHelp').textContent=dated.length+' termini bilinen açık kalemde gecikmemiş kayıt oranı. '+undated.length+' terminsiz kalem hesaba katılmadı. Teslimat başarı oranı değildir.';
-            const biotaTotals=biotaRemainingByType(appData.biota);
+            const biotaTotals={bottle:0,cap:0,other:0};
+            const keys={'Şişe':'bottle','Kapak':'cap'};
+            for(const record of appData.biotaDerma){
+                if(record.kind==='order')biotaTotals[keys[record.category]||'other']+=record.qty-record.delivered;
+            }
             qEl('dailyBiota').innerHTML=[['Şişe',biotaTotals.bottle],['Kapak',biotaTotals.cap],...(biotaTotals.other>0?[['Diğer / ayrıştırılamayan',biotaTotals.other]]:[]),['Toplam kalan',biotaTotals.bottle+biotaTotals.cap+biotaTotals.other]].map(([label,qty])=>`<p class="q-report-row"><span>${label}</span><strong>${formatQty(qty)} adet</strong></p>`).join('');
             const row=(title,detail,action)=>`<button class="daily-row" onclick="${action}"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail)}</small></button>`;
             qEl('dailyOrders').innerHTML=[...late,...soon].slice(0,6).map(o=>row(o.customer+' · #'+o.orderNo,o.unisonCode+' · '+orderTiming(o).text+' · '+formatQty(remainingQty(o))+' adet',`openOrderDetail('${inlineId(o.id)}')`)).join('')||'<p class="quote-help">Geciken veya 7 gün içinde termini olan açık sipariş yok.</p>';
@@ -1849,7 +1870,7 @@
         async function backupHash(payload){const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(payload)));return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');}
         function setBackupBusy(value){backupBusy=value;qEl('fullBackupButton').disabled=value;qEl('backupFile').disabled=value;qEl('backupRestoreMode').disabled=value;qEl('restoreBackupButton').disabled=value||!backupDraft;}
         async function exportFullBackup(){if(backupBusy)return;if(!currentUser)return reportError('Önce oturum aç.');const owner=currentUser.uid;setBackupBusy(true);qEl('backupStatus').textContent='Sunucudan tüm etkin koleksiyonlar okunuyor…';try{const collections={};for(const mod of DATA_MODULES){const snap=await userCollection(mod).get({source:'server'});if(currentUser?.uid!==owner)throw new Error('Oturum değişti.');collections[mod]=[];snap.forEach(doc=>collections[mod].push({id:doc.id,data:backupEncode(doc.data())}));}const payload={format:'gorkapp-full-backup',version:1,ownerUid:owner,createdAt:new Date().toISOString(),collections};const checksum=await backupHash(payload);if(currentUser?.uid!==owner)throw new Error('Oturum değişti.');const blob=new Blob([JSON.stringify({payload,checksum},null,2)],{type:'application/json'});if(blob.size>50*1024*1024)throw new Error('Tam yedek 50 MB dosya sınırını aşıyor; dosya indirilmedi.');downloadQuoteBlob(blob,'GorkAPP_Tam_Yedek_'+localDateKey()+'.json');qEl('backupStatus').textContent=Object.values(collections).reduce((s,rows)=>s+rows.length,0)+' kayıt yedeklendi. Koleksiyonlar sırayla okundu; bu sırada başka cihazda düzenleme yapmamaya dikkat et.';}catch(error){if(currentUser?.uid===owner)qEl('backupStatus').textContent='Yedek alınamadı: '+error.message;}finally{setBackupBusy(false);}}
-        async function readFullBackup(event){if(backupBusy)return;backupDraft=null;qEl('backupRestoreMode').value='missing';qEl('backupPreview').textContent='';qEl('restoreBackupButton').disabled=true;const file=event.target.files[0],owner=currentUser?.uid,token=crypto.randomUUID();backupReadToken=token;if(!file)return;try{if(!owner)throw new Error('Önce oturum aç.');if(file.size>50*1024*1024)throw new Error('Yedek dosyası 50 MB sınırını aşıyor.');const document=JSON.parse(await file.text()),payload=document.payload;if(payload?.format!=='gorkapp-full-backup'||payload.version!==1||payload.ownerUid!==owner)throw new Error('Bu dosya aynı hesabın desteklenen GorkAPP tam yedeği değil.');if(await backupHash(payload)!==document.checksum)throw new Error('Yedeğin bütünlük kontrolü başarısız.');if(!payload.collections||DATA_MODULES.some(mod=>!Array.isArray(payload.collections[mod]))||Object.keys(payload.collections).some(mod=>!DATA_MODULES.includes(mod)))throw new Error('Yedeğin koleksiyonları eksik veya desteklenmiyor.');const rows=[],counts={};for(const mod of DATA_MODULES){const ids=new Set();counts[mod]=payload.collections[mod].length;for(const entry of payload.collections[mod]){if(typeof entry.id!=='string'||!entry.id||entry.id.includes('/')||entry.id==='.'||entry.id==='..'||/^__.*__$/.test(entry.id)||new TextEncoder().encode(entry.id).length>1500||ids.has(entry.id))throw new Error('Geçersiz veya tekrarlı belge kimliği.');ids.add(entry.id);const data=backupDecode(entry.data,owner);validateBackupRecord(mod,entry.id,data);const bytes=assertFirestoreRecord(data);rows.push({mod,id:entry.id,data,bytes});}}if(currentUser?.uid!==owner||backupReadToken!==token)return;backupDraft={owner,rows,counts,createdAt:payload.createdAt};qEl('backupPreview').innerHTML='<p>Yedek tarihi: '+escapeHtml(payload.createdAt)+'</p><p>'+rows.length+' kayıt kontrol edildi.</p>'+Object.entries(counts).map(([mod,count])=>'<p>'+escapeHtml(({orders:'Siparişler',biota:'Biota',intel:'Pazar istihbaratı',proposals:'Teklifler',finance:'Aylık finans',production:'Üretim',catalog:'Müşteri / ürün kataloğu'})[mod])+': '+count+'</p>').join('');qEl('restoreBackupButton').disabled=!rows.length;qEl('backupStatus').textContent='Dosya kontrol edildi. Henüz sunucuda değişiklik yapılmadı.';}catch(error){if(backupReadToken===token&&currentUser?.uid===owner)qEl('backupStatus').textContent='Dosya kabul edilmedi: '+error.message;}}
+        async function readFullBackup(event){if(backupBusy)return;backupDraft=null;qEl('backupRestoreMode').value='missing';qEl('backupPreview').textContent='';qEl('restoreBackupButton').disabled=true;const file=event.target.files[0],owner=currentUser?.uid,token=crypto.randomUUID();backupReadToken=token;if(!file)return;try{if(!owner)throw new Error('Önce oturum aç.');if(file.size>50*1024*1024)throw new Error('Yedek dosyası 50 MB sınırını aşıyor.');const document=JSON.parse(await file.text()),payload=document.payload;if(payload?.format!=='gorkapp-full-backup'||payload.version!==1||payload.ownerUid!==owner)throw new Error('Bu dosya aynı hesabın desteklenen GorkAPP tam yedeği değil.');if(await backupHash(payload)!==document.checksum)throw new Error('Yedeğin bütünlük kontrolü başarısız.');if(!payload.collections||DATA_MODULES.some(mod=>mod!=='biotaDerma'&&!Array.isArray(payload.collections[mod])||mod==='biotaDerma'&&mod in payload.collections&&!Array.isArray(payload.collections[mod]))||Object.keys(payload.collections).some(mod=>!DATA_MODULES.includes(mod)))throw new Error('Yedeğin koleksiyonları eksik veya desteklenmiyor.');const rows=[],counts={};for(const mod of DATA_MODULES){const ids=new Set();const entries=payload.collections[mod]||[];counts[mod]=entries.length;for(const entry of entries){if(typeof entry.id!=='string'||!entry.id||entry.id.includes('/')||entry.id==='.'||entry.id==='..'||/^__.*__$/.test(entry.id)||new TextEncoder().encode(entry.id).length>1500||ids.has(entry.id))throw new Error('Geçersiz veya tekrarlı belge kimliği.');ids.add(entry.id);const data=backupDecode(entry.data,owner);validateBackupRecord(mod,entry.id,data);const bytes=assertFirestoreRecord(data);rows.push({mod,id:entry.id,data,bytes});}}if(currentUser?.uid!==owner||backupReadToken!==token)return;backupDraft={owner,rows,counts,createdAt:payload.createdAt};qEl('backupPreview').innerHTML='<p>Yedek tarihi: '+escapeHtml(payload.createdAt)+'</p><p>'+rows.length+' kayıt kontrol edildi.</p>'+Object.entries(counts).map(([mod,count])=>'<p>'+escapeHtml(({orders:'Siparişler',biota:'Biota',biotaDerma:'BİOTA–DERMA COS',intel:'Pazar istihbaratı',proposals:'Teklifler',finance:'Aylık finans',production:'Üretim',catalog:'Müşteri / ürün kataloğu'})[mod])+': '+count+'</p>').join('');qEl('restoreBackupButton').disabled=!rows.length;qEl('backupStatus').textContent='Dosya kontrol edildi. Henüz sunucuda değişiklik yapılmadı.';}catch(error){if(backupReadToken===token&&currentUser?.uid===owner)qEl('backupStatus').textContent='Dosya kabul edilmedi: '+error.message;}}
         async function restoreFullBackup(){if(backupBusy||!backupDraft)return;const draft=backupDraft,owner=currentUser?.uid,mode=qEl('backupRestoreMode').value;if(owner!==draft.owner)return reportError('Oturum değişti; dosyayı yeniden seç.');if(!['missing','overwrite'].includes(mode))return;if(!confirm(draft.rows.length+' kayıt geri yükleme için işlenecek. '+(mode==='missing'?'Mevcut kayıtlar korunacak; sadece eksikler eklenecek.':'Aynı kimlikteki mevcut kayıtlar yedekteki hâliyle tamamen değişecek.')+' Yedekte olmayan kayıtlar silinmez. Devam edilsin mi?'))return;setBackupBusy(true);let written=0,skipped=0;try{const groups=[];let group=[],bytes=0;for(const row of [...draft.rows].sort((a,b)=>(a.mod==='catalog'?0:1)-(b.mod==='catalog'?0:1))){if(group.length&&(group.length>=40||bytes+row.bytes>2000000)){groups.push(group);group=[];bytes=0}group.push(row);bytes+=row.bytes;}if(group.length)groups.push(group);for(const batch of groups){const result=await runUserTransaction(owner,async tx=>{const checks=[];for(const row of batch){const ref=userCollection(row.mod).doc(row.id),snap=await tx.get(ref);checks.push({row,ref,exists:snap.exists});}let done=0,ignored=0;for(const {row,ref,exists}of checks){if(exists&&mode==='missing'){ignored++;continue;}tx.set(ref,row.data);done++;}return {done,ignored};});written+=result.done;skipped+=result.ignored;if(currentUser?.uid===owner)qEl('backupStatus').textContent=written+' kayıt geri yüklendi; '+skipped+' mevcut kayıt korundu.';}if(currentUser?.uid===owner){qEl('backupStatus').textContent='Geri yükleme tamamlandı. '+written+' yazıldı, '+skipped+' mevcut kayıt korundu. Açık düzenleme formlarını kapatıp güncel kayıtları yeniden aç.';closeModal('orderModal');closeModal('quoteModal');closeModal('intelEditorModal');closeModal('financeEditorModal');orderEditor=null;quoteEditor=null;intelEditor=null;financeEditor=null;}}catch(error){if(currentUser?.uid===owner)qEl('backupStatus').textContent='Geri yükleme durdu: '+error.message+' Bu çalışmada '+written+' kayıt daha önce tamamlanan gruplarda yazıldı, '+skipped+' mevcut kayıt korundu. İşlem tüm dosya için tek parça değildir; yeniden deneyebilirsin.';}finally{setBackupBusy(false);}}
 
         document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&currentUser){updateClock();calcDashboard();}});
@@ -1900,6 +1921,372 @@
         initQuotes();
         initIntel();
         initFinance();
+
+    </script>
+    <script>
+const biotaDermaTracker=(()=>{
+
+const root = document.getElementById('view-biotaDerma');
+const $ = id => document.getElementById('bd-'+id);
+let state = {orders:[],mail:[]}, ready = false;
+let active = '', deliveryKey = '', toastTimer;
+const nf = new Intl.NumberFormat('tr-TR');
+const fmt = n => nf.format(n);
+const norm = s => String(s ?? '').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/g,' ').trim();
+const cari = v => /\bDERMA\s*COS\b/.test(norm(v)) ? 'DERMA COS' : /\bBIOTA\b/.test(norm(v)) ? 'BİOTA' : '';
+const category = v => /\bSISE/.test(norm(v)) ? 'Şişe' : /\bKAPAK/.test(norm(v)) ? 'Kapak' : 'Diğer';
+const key = r => JSON.stringify([r.cari,r.po.trim().toUpperCase(),r.sku.trim().toUpperCase()]);
+const remaining = r => r.qty-r.delivered;
+const status = r => remaining(r) === 0 ? 'Bitti' : remaining(r) < 0 ? 'Fazla teslim' : 'Açık';
+const scoped = () => state.orders.filter(r => !active || r.cari === active);
+const filtered = () => {
+  const q = norm($('search').value);
+  return scoped().filter(r => !q || [r.po,r.sku,r.desc].some(v => norm(v).includes(q)));
+};
+function notice(message) {
+  $('notice').textContent = message;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('notice').textContent = '', 6500);
+}
+
+let mailSelection=[];
+function sync(records,fromCache){
+  state={orders:records.filter(r=>r.kind==='order'),mail:records.filter(r=>r.kind==='mail')};
+  ready=!fromCache;
+  $('syncState').textContent=ready?'Firebase ile eşitlendi.':'Firebase bağlantısı bekleniyor.';
+  render();
+}
+function reset(){
+  ready=false;state={orders:[],mail:[]};mailSelection=[];deliveryKey='';active='';
+  $('search').value='';$('mailText').value='';$('notice').textContent='';
+  root.querySelectorAll('[data-cari]').forEach(button=>{
+    button.classList.toggle('selected',!button.dataset.cari);
+    button.setAttribute('aria-pressed',String(!button.dataset.cari));
+  });
+  root.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+  $('syncState').textContent='Firebase bağlantısı bekleniyor.';
+  render();
+}
+function failed(error){
+  ready=false;
+  $('syncState').textContent='Firebase ile eşitlenemedi: '+error.message;
+}
+function requireReady(owner){
+  if(!owner||currentUser?.uid!==owner)throw Error('Oturum değişti. Yeniden oturum aç.');
+  if(!ready)throw Error('Firebase bağlantısı hazır değil.');
+}
+async function persist(button,action){
+  if(button.disabled)return;
+  button.disabled=true;
+  const owner=currentUser?.uid;
+  try{requireReady(owner);await action(owner);}
+  catch(error){if(currentUser?.uid===owner)notice(error.message);}
+  finally{button.disabled=false;}
+}
+async function recordId(r){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key(r)));
+  return 'order-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function importOrders(orders,owner){
+  let added=0,skipped=0;
+  for(let i=0;i<orders.length;i+=40){
+    requireReady(owner);
+    const collection=userCollection('biotaDerma');
+    const batch=await Promise.all(orders.slice(i,i+40).map(async row=>({row,ref:collection.doc(await recordId(row))})));
+    const count=await runUserTransaction(owner,async tx=>{
+      const existing=await Promise.all(batch.map(({ref})=>tx.get(ref)));
+      let written=0;
+      batch.forEach(({row,ref},j)=>{
+        if(existing[j].exists)return;
+        const record={...row,kind:'order'};
+        assertFirestoreRecord(record);
+        tx.set(ref,record);
+        written++;
+      });
+      return written;
+    });
+    added+=count;skipped+=batch.length-count;
+  }
+  return {added,skipped};
+}
+
+
+function element(tag,value,className) {
+  const e = document.createElement(tag);
+  e.textContent = value;
+  if(className) e.className = className;
+  return e;
+}
+function totals(rows) {
+  return rows.reduce((t,r) => ({
+    qty:t.qty+r.qty,delivered:t.delivered+r.delivered,left:t.left+remaining(r),open:t.open+Number(remaining(r)>0)
+  }),{qty:0,delivered:0,left:0,open:0});
+}
+function render() {
+  const scope = scoped(), rows = filtered(), t = totals(scope);
+  $('cards').replaceChildren(...[['Toplam sipariş adedi',t.qty],['Teslim edilen',t.delivered],['Kalan adet',t.left],['Açık kalem',t.open]].map(([label,value]) => {
+    const card = element('div','','card');
+    card.append(element('span',label),element('strong',fmt(value),value<0?'over':''));
+    return card;
+  }));
+  $('balances').replaceChildren(...['Şişe','Kapak','Diğer'].map(name => element('span',name+' · '+fmt(totals(scope.filter(r=>r.category===name)).left),'pill')));
+  $('count').textContent = fmt(rows.length)+' / '+fmt(scope.length)+' kalem';
+  $('rows').replaceChildren();
+  if(!rows.length) {
+    const tr = document.createElement('tr'), td = element('td',scope.length?'Aramana uygun sipariş bulunamadı.':'Henüz sipariş bulunmuyor. Yeni sipariş ekleyebilir veya Excel yükleyebilirsin.','empty');
+    td.colSpan = 10; tr.append(td); $('rows').append(tr); return;
+  }
+  for(const r of rows) {
+    const tr = document.createElement('tr'), account = document.createElement('td');
+    account.append(element('span',r.cari+' CARİ','pill'+(r.cari==='BİOTA'?' biota':'')));
+    tr.append(account);
+    [r.po,r.sku,r.desc,r.date ? r.date.split('-').reverse().join('.') : '—',fmt(r.qty),fmt(r.delivered),fmt(remaining(r)),status(r)].forEach((value,i)=>tr.append(element('td',value,i>=6&&remaining(r)<0?'over':'')));
+    const cell = document.createElement('td'), button = element('button','Teslimat gir');
+    button.addEventListener('click',()=>{
+      deliveryKey=key(r); $('deliveryForm').reset();
+      $('deliveryInfo').textContent=r.cari+' CARİ · '+r.po+' · '+r.sku+' · Kalan '+fmt(remaining(r));
+      $('delivery').showModal();
+    });
+    cell.append(button); tr.append(cell); $('rows').append(tr);
+  }
+}
+root.querySelectorAll('[data-cari]').forEach(button=>button.onclick=()=>{
+  active=button.dataset.cari;
+  root.querySelectorAll('[data-cari]').forEach(e=>{
+    e.classList.toggle('selected',e===button); e.setAttribute('aria-pressed',String(e===button));
+  });
+  render();
+});
+root.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+$('search').addEventListener('input',render);
+
+$('new').onclick=()=>{
+  $('orderForm').reset();
+  if(active) $('orderForm').elements.cari.value=active;
+  $('order').showModal();
+};
+
+$('orderForm').onsubmit=e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  persist(form.querySelector('.primary'),async owner=>{
+    const v=Object.fromEntries(new FormData(form));
+    const r={...v,po:v.po.trim(),sku:v.sku.trim(),desc:v.desc.trim(),qty:Number(v.qty),delivered:0,category:v.category||category(v.desc)};
+    if(!r.po||!r.sku||!r.desc||!Number.isSafeInteger(r.qty)||r.qty<1)throw Error('Sipariş alanlarını kontrol et.');
+    const saved=await importOrders([r],owner);
+    if(!saved.added)throw Error('Bu cari, sipariş ve malzeme eşleşmesi zaten kayıtlı.');
+    if(currentUser?.uid===owner){$('order').close();notice('Sipariş Firebase’e kaydedildi.');}
+  });
+};
+$('deliveryForm').onsubmit=e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  persist(form.querySelector('.primary'),async owner=>{
+    const qty=Number(new FormData(form).get('qty'));
+    const r=state.orders.find(o=>key(o)===deliveryKey);
+    if(!r||!Number.isSafeInteger(qty)||qty<1)throw Error('Geçerli bir teslimat adedi gir.');
+    const collection=userCollection('biotaDerma'),ref=collection.doc(r.id),event=collection.doc();
+    await runUserTransaction(owner,async tx=>{
+      const snapshot=await tx.get(ref);
+      if(!snapshot.exists)throw Error('Sipariş bulunamadı.');
+      const newTotal=snapshot.data().delivered+qty;
+      if(!Number.isSafeInteger(newTotal))throw Error('Teslimat miktarı geçersiz.');
+      tx.update(ref,{delivered:newTotal});
+      tx.set(event,{kind:'mail',cari:r.cari,po:r.po});
+    });
+    if(currentUser?.uid===owner){$('delivery').close();notice('Teslimat toplamı Firebase’de güncellendi.');}
+  });
+};
+
+
+const columns=['Cari','Sipariş No','Malzeme No','Açıklama','Tarih','Sipariş Adedi','Teslim Edilen','Kalan','Durum','Kategori'];
+const aliases={
+  cari:['IRSALIYE FATURA CARI','CARI','CARI ADI','CARI UNVANI','FIRMA','MUSTERI','HESAP ADI','CARI HESAP','CARI HESAP UNVANI','CARI HESAP ADI','CARI HESAP ACIKLAMASI'],
+  po:['SIPARIS NO','SIPARIS NUMARASI','SIPARIS NUM','SIPARIS NUMARASI PO','PO','PO NO','SIP NO','SIPARIS REF','MUSTERI SIPARIS NO','MUSTERI SIPARIS NUMARASI','SIPARIS BELGE NO','BELGE NO','EVRAK NO'],
+  sku:['MALZEME NO','MALZEME KODU','MALZEME','MALZEME NUMARASI','STOK KODU','STOK NO','URUN KODU','URUN NO','MAMUL KODU','SKU'],
+  desc:['ACIKLAMA','MALZEME ACIKLAMASI','URUN ADI','URUN ACIKLAMASI','MALZEME ADI','STOK ADI','STOK ACIKLAMASI','STOK ISMI','MALZEME TANIMI','ACIKLAMASI','KALEM ACIKLAMASI'],
+  date:['TARIH','SIPARIS TARIHI','BELGE TARIHI','SIPARIS TARIH','EVRAK TARIHI'],
+  qty:['SIPARIS ADEDI','SIPARIS MIKTARI','MIKTAR','ADET','SIPARIS ADET','SIPARIS MIKTAR','TOPLAM MIKTAR','SIPARIS','SIPARIS EDILEN'],
+  delivered:['TESLIM EDILEN','TESLIM EDILEN ADET','TESLIMAT TOPLAMI','TESLIM MIKTARI','SEVK EDILEN','TESLIMAT'],
+  left:['KALAN SIPARIS MIKTARI','KALAN MIKTAR','KALAN ADET','KALAN'],
+  category:['KATEGORI','URUN GRUBU']
+};
+function headerOf(row) {
+  const headers=row.map(norm);
+  return Object.fromEntries(Object.entries(aliases).map(([k,values])=>[k,headers.findIndex(h=>values.includes(h))]));
+}
+function int(v) {
+  if(typeof v==='number') return v;
+  const s=String(v??'').trim().replace(/\s/g,'');
+  return Number(/^\d{1,3}(\.\d{3})+(,0+)?$/.test(s)?s.replace(/\./g,'').replace(',','.') : s.replace(',','.'));
+}
+function dateValue(v) {
+  if(typeof v==='number') {
+    const d=XLSX.SSF.parse_date_code(v);
+    return d ? [d.y,d.m,d.d].map((x,i)=>String(x).padStart(i?2:4,'0')).join('-'):'';
+  }
+  const s=String(v??'').trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  const m=s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+  return m?[m[3],m[2].padStart(2,'0'),m[1].padStart(2,'0')].join('-'):'';
+}
+function readOrders(book,fallback,existing) {
+  const found=new Set(existing.map(key)), incoming=new Map();
+  let duplicates=0, combined=0, invalid=0, headers=0;
+  for(const name of book.SheetNames) {
+    if(['SIPARIS OZETI','MALZEME OZETI'].includes(norm(name))) continue;
+    const sheet=book.Sheets[name];
+    const data=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:true});
+    const sheetCari=cari(name);
+    const firstHeader=data.findIndex(row=>{const h=headerOf(row);return h.po>=0&&h.sku>=0&&h.qty>=0;});
+    if(firstHeader<0) continue;
+    headers++;
+    let h=headerOf(data[firstHeader]), section='';
+    const origin=XLSX.utils.decode_range(sheet['!ref']).s;
+    for(let i=0;i<data.length;i++) {
+      const row=data[i];
+      const populated=row.filter(v=>String(v).trim());
+      if(!populated.length) continue;
+      const heading=populated.find(v=>/\bCARI\b/.test(norm(v))&&cari(v));
+      if(heading && (populated.length<=2||i<firstHeader)) {section=cari(heading);continue;}
+      if(i<=firstHeader) continue;
+      const next=headerOf(row);
+      if(next.po>=0&&next.sku>=0&&next.qty>=0) {h=next;continue;}
+      const val=k=>row[h[k]];
+      const display=k=>{
+        const col=h[k], cell=col>=0&&sheet[XLSX.utils.encode_cell({r:origin.r+i,c:origin.c+col})];
+        return String(cell?.w??val(k)??'').trim();
+      };
+      const po=display('po'),sku=display('sku'),desc=String(val('desc')??'').trim();
+      const account=cari(val('cari'))||section||sheetCari||fallback;
+      const qty=int(val('qty'));
+      const delivered=String(val('delivered')??'').trim() ? int(val('delivered')) :
+        String(val('left')??'').trim() ? qty-int(val('left')) : 0;
+      if(!po||!sku||!account||!Number.isSafeInteger(qty)||qty<1||!Number.isSafeInteger(delivered)||delivered<0){invalid++;continue;}
+      const r={cari:account,po,sku,desc,date:dateValue(val('date')),qty,delivered,category:val('category')?category(val('category')):category(desc)};
+      const id=key(r);
+      if(found.has(id)){duplicates++;continue;}
+      const previous=incoming.get(id);
+      if(previous){
+        const qty=previous.qty+r.qty, delivered=previous.delivered+r.delivered;
+        if(!Number.isSafeInteger(qty)||!Number.isSafeInteger(delivered)){invalid++;continue;}
+        incoming.set(id,{...previous,qty,delivered});
+        combined++;
+      }else incoming.set(id,r);
+    }
+  }
+  return {orders:[...incoming.values()],duplicates,combined,invalid,headers};
+}
+function excelReady() {if(window.XLSX)return true;notice('Excel bileşeni yüklenemedi. Sayfayı yenileyip tekrar dene.');return false;}
+function append(book,name,data) {
+  const sheet=XLSX.utils.aoa_to_sheet(data);
+  sheet['!cols']=data[0].map((value,i)=>({wch:Math.min(55,Math.max(14,...data.slice(0,80).map(row=>String(row[i]??'').length+3)))}));
+  XLSX.utils.book_append_sheet(book,sheet,name);
+}
+$('template').onclick=()=>{
+  if(!excelReady()) return;
+  const wb=XLSX.utils.book_new();
+  for(const name of ['DERMA COS CARİ','BİOTA CARİ'])append(wb,name,[columns]);
+  XLSX.writeFile(wb,'Unison_Siparis_Sablonu.xlsx');
+};
+$('import').onclick=()=>{
+  if(!excelReady())return;
+  $('uploadForm').reset();$('uploadForm').elements.fallback.value=active;$('upload').showModal();
+};
+$('uploadForm').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target, button=form.querySelector('.primary');
+  if(button.disabled)return;
+  button.disabled=true;
+  const owner=currentUser?.uid;
+  try{
+    requireReady(owner);
+    const data=new FormData(form), bytes=await data.get('file').arrayBuffer();
+    const book=XLSX.read(bytes,{type:'array'});
+    requireReady(owner);
+    const result=readOrders(book,String(data.get('fallback')),[]);
+    if(!result.headers){notice('Sipariş no, malzeme no ve sipariş adedi sütunları bulunamadı.');return;}
+    const saved=await importOrders(result.orders,owner);
+    if(currentUser?.uid!==owner)return;
+    $('upload').close();
+    notice(fmt(saved.added)+' eklendi · '+fmt(result.combined)+' kaynak satırı birleştirildi · '+fmt(saved.skipped)+' mevcut kalem korundu · '+fmt(result.invalid)+' geçersiz satır');
+  }catch(error){if(currentUser?.uid===owner)notice('Aktarım durdu: '+error.message+' Tamamlanan kalemler korunur.');}
+  finally{button.disabled=false;}
+};
+function summarize(rows,field,header) {
+  const groups=new Map();
+  for(const r of rows){
+    const id=JSON.stringify([r.cari,r[field]]);
+    if(!groups.has(id))groups.set(id,[]);
+    groups.get(id).push(r);
+  }
+  return [['Cari',header,'Kalem Sayısı','Sipariş Adedi','Teslim Edilen','Kalan','Açık Kalem'],...[...groups.values()].map(group=>{
+    const t=totals(group),r=group[0];return [r.cari,r[field],group.length,t.qty,t.delivered,t.left,t.open];
+  })];
+}
+$('export').onclick=()=>{if(excelReady())$('report').showModal();};
+$('reportForm').onsubmit=e=>{
+  e.preventDefault();
+  const all=new FormData(e.target).get('scope')==='all', rows=all?state.orders:filtered();
+  const wb=XLSX.utils.book_new();
+  append(wb,'Sipariş Kalemleri',[columns,...rows.map(r=>[r.cari,r.po,r.sku,r.desc,r.date,r.qty,r.delivered,remaining(r),status(r),r.category])]);
+  append(wb,'Sipariş Özeti',summarize(rows,'po','Sipariş No'));
+  append(wb,'Malzeme Özeti',summarize(rows,'sku','Malzeme No'));
+  XLSX.writeFile(wb,all?'Unison_Tum_Siparisler.xlsx':'Unison_Arama_Sonuclari.xlsx');$('report').close();
+};
+function mailText(){
+  const lines=['Merhaba Bilge Hanım,','','Aşağıdaki siparişler için çıkış işlemlerinin belirtilen cariler üzerinden yapılmasını rica ederim.',''];
+  for(const account of ['DERMA COS','BİOTA']){
+    const numbers=[...new Set(state.mail.filter(r=>r.cari===account).map(r=>r.po))];
+    if(numbers.length)lines.push(account+' CARİ üzerinden çıkış yapılacak siparişler',...numbers.map(po=>'• '+po),'');
+  }
+  return [...lines,'Bilgilerinize sunarım.','','Teşekkürler,','Görkem Öz'].join('\n');
+}
+async function copyMail(){
+  try{await navigator.clipboard.writeText($('mailText').value);notice('E-posta metni panoya kopyalandı.');}
+  catch{$('mailText').focus();$('mailText').select();notice('Metin seçildi. Ctrl+C ile kopyalayabilirsin.');}
+}
+$('legacy').onclick=()=>persist($('legacy'),async owner=>{
+  const snapshot=await userCollection('biota').get({source:'server'});
+  requireReady(owner);
+  const records=new Map();
+  let invalid=0;
+  snapshot.forEach(doc=>{
+    const old=doc.data();
+    const desc=String(old.materialDesc??'').trim();
+    const r={cari:'BİOTA',po:String(old.orderNo??'').trim(),sku:String(old.materialNo??'').trim(),
+      desc,date:dateValue(old.date),qty:numberValue(old.qty),delivered:numberValue(old.deliveredQty||0),category:category(desc)};
+    if(!r.po||!r.sku||!Number.isSafeInteger(r.qty)||r.qty<1||!Number.isSafeInteger(r.delivered)||r.delivered<0){invalid++;return;}
+    const id=key(r), prior=records.get(id);
+    if(prior){
+      const qty=prior.qty+r.qty, delivered=prior.delivered+r.delivered;
+      if(!Number.isSafeInteger(qty)||!Number.isSafeInteger(delivered)){invalid++;return;}
+      records.set(id,{...prior,qty,delivered});
+    }else records.set(id,r);
+  });
+  if(!records.size){notice('Aktarılabilecek eski Biota kalemi bulunamadı.');return;}
+  if(!confirm(records.size+' eski kalem BİOTA CARİ altında işlenecek. Mevcut eşleşmeler korunacak. Devam edilsin mi?'))return;
+  const result=await importOrders([...records.values()],owner);
+  if(currentUser?.uid===owner)notice(fmt(result.added)+' kalem aktarıldı · '+fmt(result.skipped)+' mevcut eşleşme korundu · '+fmt(invalid)+' geçersiz kayıt');
+});
+$('mail').onclick=()=>{
+  if(!state.mail.length)return notice('Maile kopyalamak için önce teslimat girişi yap.');
+  mailSelection=state.mail.map(r=>r.id);
+  $('mailText').value=mailText();$('mailDialog').showModal();copyMail();
+};
+$('copy').onclick=copyMail;
+$('clearMail').onclick=()=>persist($('clearMail'),async owner=>{
+  for(let i=0;i<mailSelection.length;i+=100){
+    requireReady(owner);
+    const batch=db.batch(), collection=userCollection('biotaDerma');
+    for(const id of mailSelection.slice(i,i+100))batch.delete(collection.doc(id));
+    await batch.commit();
+  }
+  if(currentUser?.uid===owner){$('mailDialog').close();notice('E-posta için biriken sipariş listesi temizlendi.');}
+});
+render();
+return {sync,reset,failed};
+})();
 
     </script>
 </body>
