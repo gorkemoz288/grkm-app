@@ -2091,7 +2091,7 @@ $('deliveryForm').onsubmit=e=>{
       if(!snapshot.exists)throw Error('Sipariş bulunamadı.');
       const newTotal=snapshot.data().delivered+qty;
       if(!Number.isSafeInteger(newTotal))throw Error('Teslimat miktarı geçersiz.');
-      tx.update(ref,{delivered:newTotal});
+      tx.set(ref,{delivered:newTotal},{merge:true});
       tx.set(event,{kind:'mail',cari:r.cari,po:r.po});
     });
     if(currentUser?.uid===owner){$('delivery').close();notice('Teslimat toplamı Firebase’de güncellendi.');}
