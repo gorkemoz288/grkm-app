@@ -2089,10 +2089,11 @@ $('deliveryForm').onsubmit=e=>{
     await runUserTransaction(owner,async tx=>{
       const snapshot=await tx.get(ref);
       if(!snapshot.exists)throw Error('Sipariş bulunamadı.');
-      const newTotal=snapshot.data().delivered+qty;
+      const order=snapshot.data();
+      const newTotal=order.delivered+qty;
       if(!Number.isSafeInteger(newTotal))throw Error('Teslimat miktarı geçersiz.');
       tx.set(ref,{delivered:newTotal},{merge:true});
-      tx.set(event,{kind:'mail',cari:r.cari,po:r.po});
+      tx.set(event,{kind:'mail',cari:order.cari,po:order.po,sku:order.sku,desc:order.desc||'',qty});
     });
     if(currentUser?.uid===owner){$('delivery').close();notice('Teslimat toplamı Firebase’de güncellendi.');}
   });
@@ -2236,9 +2237,26 @@ $('reportForm').onsubmit=e=>{
 };
 function mailText(){
   const lines=['Merhaba Bilge Hanım,','','Aşağıdaki siparişler için çıkış işlemlerinin belirtilen cariler üzerinden yapılmasını rica ederim.',''];
+  const singleLine=value=>String(value??'').replace(/\s+/g,' ').trim();
   for(const account of ['DERMA COS','BİOTA']){
-    const numbers=[...new Set(state.mail.filter(r=>r.cari===account).map(r=>r.po))];
-    if(numbers.length)lines.push(account+' CARİ üzerinden çıkış yapılacak siparişler',...numbers.map(po=>'• '+po),'');
+    const items=new Map(), legacy=new Set();
+    for(const event of state.mail.filter(r=>r.cari===account)){
+      const {po,sku,desc,qty}=event;
+      if(!sku||!Number.isSafeInteger(qty)||qty<1){
+        legacy.add(po);
+        continue;
+      }
+      const id=JSON.stringify([po,sku,desc||'']);
+      if(!items.has(id))items.set(id,{po,sku,desc,qty:0});
+      items.get(id).qty+=qty;
+    }
+    if(!items.size&&!legacy.size)continue;
+    lines.push(account+' CARİ üzerinden çıkış yapılacak siparişler');
+    for(const {po,sku,desc,qty} of items.values()){
+      lines.push('• '+[po,sku,desc].map(singleLine).filter(Boolean).join(' - ')+' - '+fmt(qty)+' adet');
+    }
+    for(const po of legacy)lines.push('• '+singleLine(po)+' - Önceki düşümün malzeme ve adet bilgisi kaydedilmemiş.');
+    lines.push('');
   }
   return [...lines,'Bilgilerinize sunarım.','','Teşekkürler,','Görkem Öz'].join('\n');
 }
