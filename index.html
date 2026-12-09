@@ -437,9 +437,9 @@ main{padding-top:20px}.workspace{overflow:hidden}}</style>
 <main><div class="intro"><div><h1>Biota-DermaCos Sipariş</h1><p>DERMA COS ve BİOTA siparişlerini tek ekrandan yönet.</p></div><button class="primary" id="bd-new">＋ Yeni sipariş</button></div>
 <nav aria-label="Cari seçimi"><button data-cari="" class="selected">Tüm cariler</button><button data-cari="DERMA COS">DERMA COS CARİ</button><button data-cari="BİOTA">BİOTA CARİ</button></nav>
 <div class="cards" id="bd-cards"></div><section class="balances"><strong>Kategori bazında kalan</strong><div id="bd-balances"></div></section>
-<section class="workspace"><div class="toolbar"><div><h2>Sipariş kalemleri</h2><span id="bd-count"></span></div><div class="actions"><button id="bd-template">Şablon</button><button id="bd-import">Excel yükle</button><button id="bd-legacy">Eski Biota kayıtlarını aktar</button><button id="bd-export">Excel’e aktar</button><button id="bd-mail">Maile kopyala</button></div></div>
+<section class="workspace"><div class="toolbar"><div><h2>Sipariş kalemleri</h2><span id="bd-count"></span></div><div class="actions"><button id="bd-template">Şablon</button><button id="bd-import">Excel yükle</button><button id="bd-legacy">Eski Biota kayıtlarını aktar</button><button id="bd-export">Excel’e aktar</button><button id="bd-mail">Maile kopyala</button><button id="bd-deleteOrders" disabled>Seçilenleri sil</button></div></div>
 <div class="search"><input id="bd-search" type="search" placeholder="Sipariş no, malzeme no veya açıklama ara" aria-label="Sipariş ara"></div>
-<div class="scroll"><table><thead><tr><th>Cari</th><th>Sipariş no</th><th>Malzeme no</th><th>Açıklama</th><th>Tarih</th><th>Sipariş adedi</th><th>Teslim edilen</th><th>Kalan</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="bd-rows"></tbody></table></div></section>
+<div class="scroll"><table><thead><tr><th><input id="bd-selectOrders" type="checkbox" aria-label="Görünen tüm sipariş kalemlerini seç" title="Görünen tüm kalemleri seç"></th><th>Cari</th><th>Sipariş no</th><th>Malzeme no</th><th>Açıklama</th><th>Tarih</th><th>Sipariş adedi</th><th>Teslim edilen</th><th>Kalan</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="bd-rows"></tbody></table></div></section>
 <footer>Kayıtlar Firebase üzerinden hesabınla eşitlenir.</footer><p id="bd-syncState" role="status"></p><div role="status" id="bd-notice"></div></main>
 <dialog id="bd-order"><form id="bd-orderForm"><h2>Yeni sipariş</h2><label>Cari<select name="cari" required><option>DERMA COS</option><option>BİOTA</option></select></label><div class="pair"><label>Sipariş no<input name="po" required></label><label>Malzeme no<input name="sku" required></label></div><label>Açıklama<input name="desc" required></label><div class="pair"><label>Sipariş tarihi<input name="date" type="date" required></label><label>Sipariş adedi<input name="qty" type="number" min="1" step="1" required></label></div><label>Kategori<select name="category"><option value="">Açıklamadan belirle</option><option>Şişe</option><option>Kapak</option><option>Diğer</option></select></label><div class="dialog-actions"><button type="button" data-close>İptal</button><button class="primary">Kaydet</button></div></form></dialog>
 <dialog id="bd-delivery"><form id="bd-deliveryForm"><h2>Teslimat gir</h2><p id="bd-deliveryInfo"></p><label>Teslim edilen adet<input name="qty" type="number" min="1" step="1" required></label><div class="dialog-actions"><button type="button" data-close>İptal</button><button class="primary">Teslimatı ekle</button></div></form></dialog>
@@ -1957,6 +1957,7 @@ function sync(records,fromCache){
   render();
 }
 function reset(){
+  selectedOrders.clear();
   ready=false;state={orders:[],mail:[]};mailSelection=[];deliveryKey='';active='';
   $('search').value='';$('mailText').value='';$('notice').textContent='';
   root.querySelectorAll('[data-cari]').forEach(button=>{
@@ -2022,8 +2023,20 @@ function totals(rows) {
     qty:t.qty+r.qty,delivered:t.delivered+r.delivered,left:t.left+remaining(r),open:t.open+Number(remaining(r)>0)
   }),{qty:0,delivered:0,left:0,open:0});
 }
+const selectedOrders=new Set();
+let deletingOrders=false;
+function syncOrderSelection(rows=filtered()){
+  const count=rows.filter(r=>selectedOrders.has(r.id)).length;
+  const all=$('selectOrders');
+  all.checked=rows.length>0&&count===rows.length;
+  all.indeterminate=count>0&&count<rows.length;
+  all.disabled=!ready||deletingOrders||!rows.length;
+  $('deleteOrders').disabled=!ready||deletingOrders||!count;
+  $('deleteOrders').textContent=count?'Seçilenleri sil ('+fmt(count)+')':'Seçilenleri sil';
+}
 function render() {
   const scope = scoped(), rows = filtered(), t = totals(scope);
+  syncOrderSelection(rows);
   $('cards').replaceChildren(...[['Toplam sipariş adedi',t.qty],['Teslim edilen',t.delivered],['Kalan adet',t.left],['Açık kalem',t.open]].map(([label,value]) => {
     const card = element('div','','card');
     card.append(element('span',label),element('strong',fmt(value),value<0?'over':''));
@@ -2034,12 +2047,22 @@ function render() {
   $('rows').replaceChildren();
   if(!rows.length) {
     const tr = document.createElement('tr'), td = element('td',scope.length?'Aramana uygun sipariş bulunamadı.':'Henüz sipariş bulunmuyor. Yeni sipariş ekleyebilir veya Excel yükleyebilirsin.','empty');
-    td.colSpan = 10; tr.append(td); $('rows').append(tr); return;
+    td.colSpan = 11; tr.append(td); $('rows').append(tr); return;
   }
   for(const r of rows) {
     const tr = document.createElement('tr'), account = document.createElement('td');
     account.append(element('span',r.cari+' CARİ','pill'+(r.cari==='BİOTA'?' biota':'')));
-    tr.append(account);
+    const selection=document.createElement('td'), check=document.createElement('input');
+    check.type='checkbox';
+    check.checked=selectedOrders.has(r.id);
+    check.disabled=!ready||deletingOrders;
+    check.setAttribute('aria-label',r.po+' / '+r.sku+' kalemini seç');
+    check.onchange=()=>{
+      if(check.checked)selectedOrders.add(r.id);else selectedOrders.delete(r.id);
+      syncOrderSelection();
+    };
+    selection.append(check);
+    tr.append(selection,account);
     [r.po,r.sku,r.desc,r.date ? r.date.split('-').reverse().join('.') : '—',fmt(r.qty),fmt(r.delivered),fmt(remaining(r)),status(r)].forEach((value,i)=>tr.append(element('td',value,i>=6&&remaining(r)<0?'over':'')));
     const cell = document.createElement('td'), button = element('button','Teslimat gir');
     button.addEventListener('click',()=>{
@@ -2051,6 +2074,7 @@ function render() {
   }
 }
 root.querySelectorAll('[data-cari]').forEach(button=>button.onclick=()=>{
+  selectedOrders.clear();
   active=button.dataset.cari;
   root.querySelectorAll('[data-cari]').forEach(e=>{
     e.classList.toggle('selected',e===button); e.setAttribute('aria-pressed',String(e===button));
@@ -2058,7 +2082,38 @@ root.querySelectorAll('[data-cari]').forEach(button=>button.onclick=()=>{
   render();
 });
 root.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
-$('search').addEventListener('input',render);
+$('search').addEventListener('input',()=>{selectedOrders.clear();render();});
+$('selectOrders').onchange=()=>{
+  selectedOrders.clear();
+  if($('selectOrders').checked)for(const row of filtered())selectedOrders.add(row.id);
+  render();
+};
+$('deleteOrders').onclick=async()=>{
+  if(deletingOrders)return;
+  const ids=filtered().filter(r=>selectedOrders.has(r.id)).map(r=>r.id);
+  if(!ids.length||!confirm(fmt(ids.length)+' sipariş kalemi ve teslimat toplamları kalıcı olarak silinecek. Devam edilsin mi?'))return;
+  const owner=currentUser?.uid;
+  deletingOrders=true;
+  render();
+  let removed=0;
+  try{
+    for(let i=0;i<ids.length;i+=100){
+      requireReady(owner);
+      const batch=db.batch(), collection=userCollection('biotaDerma');
+      const group=ids.slice(i,i+100);
+      for(const id of group)batch.delete(collection.doc(id));
+      await batch.commit();
+      removed+=group.length;
+      if(currentUser?.uid===owner)for(const id of group)selectedOrders.delete(id);
+    }
+    if(currentUser?.uid===owner)notice(fmt(removed)+' sipariş kalemi silindi.');
+  }catch(error){
+    if(currentUser?.uid===owner)notice(fmt(removed)+' kalem silindi. İşlem durdu: '+error.message);
+  }finally{
+    deletingOrders=false;
+    render();
+  }
+};
 
 $('new').onclick=()=>{
   $('orderForm').reset();
